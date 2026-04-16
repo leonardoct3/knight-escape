@@ -23,7 +23,7 @@ public class HUDController : MonoBehaviour
 
         if (timeText != null)
         {
-            timeText.text = $"Time: {Mathf.Ceil(GameController.Timer)} / {GameController.MaxTime}";
+            timeText.text = $"Time: {Mathf.Ceil(GameController.Timer)} / {GameController.MaxTime} s";
         }
 
         if (healthText != null)

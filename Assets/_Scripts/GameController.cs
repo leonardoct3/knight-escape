@@ -5,7 +5,7 @@ public static class GameController
     public static int Score;
     private static int _collectableCount;
     public static float Timer;
-    public static float MaxTime = 30f;
+    public static float MaxTime = 10f;
     public static bool IsTimeOut;
     public static int PlayerHealth;
 
