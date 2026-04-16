@@ -7,6 +7,7 @@ public class EnemyController : MonoBehaviour
     public float speed = 2f;
     
     public AudioClip explosionSound;
+    [Range(0f, 1f)] public float explosionVolume = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
@@ -29,7 +30,8 @@ public class EnemyController : MonoBehaviour
         {
             if (explosionSound != null)
             {
-                AudioSource.PlayClipAtPoint(explosionSound, transform.position);
+                // Tocar o som na posição da câmera principal para não perder volume pelo 3D (Spatial Blend)
+                AudioSource.PlayClipAtPoint(explosionSound, Camera.main.transform.position, explosionVolume);
             }
             GameController.HitEnemy();
             Destroy(gameObject);
@@ -42,7 +44,8 @@ public class EnemyController : MonoBehaviour
         {
             if (explosionSound != null)
             {
-                AudioSource.PlayClipAtPoint(explosionSound, transform.position);
+                // Tocar o som na posição da câmera principal para não perder volume pelo 3D (Spatial Blend)
+                AudioSource.PlayClipAtPoint(explosionSound, Camera.main.transform.position, explosionVolume);
             }
             GameController.HitEnemy();
             Destroy(gameObject);
